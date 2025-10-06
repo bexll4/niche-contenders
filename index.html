@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Pomegranate Cautionary Tale</title>
+  <!-- Tufte CSS (layout & typographic rhythm) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tufte-css@1.8.0/dist/tufte.min.css">
+  <style>
+    body { background: #fff; color: #111; padding-bottom:4rem; }
+    .cover { padding: 3.5rem 1.5rem; text-align:center; }
+    h1, h2 { margin: .2rem 0 1rem 0; line-height:1.1; }
+    .scene { max-width: 44rem; margin: 0 auto; }
+    /* Lines are animated with JS; noscript fallback below ensures visibility */
+    .line { display:block; opacity:0; transform: translateY(6px); }
+    .aside { font-size: .95rem; color: #555; }
+    .characters { display:flex; gap:1rem; flex-wrap:wrap; margin:1rem 0; }
+    .card { border-radius:10px; padding:1rem; background:rgba(0,0,0,0.03); flex:1 1 12rem; }
+    .moral { font-weight:600; margin-top:2rem; }
+    footer { margin-top:2.5rem; font-size:.95rem; color:#666; }
+    a:focus { outline:3px solid #ffd966; }
+    /* Make sure the page is readable even if JS/CDNs fail */
+    noscript .line { opacity:1; transform:none; }
+  </style>
+</head>
+<body class="tufte">
+  <main class="scene">
+    <header class="cover">
+      <h1 class="line">A Small Guide to Dangerous Cute Things</h1>
+      <p class="aside line">or: how to not mistake aroma for interiority</p>
+    </header>
+
+    <article>
+      <section>
+        <p class="line">She arrived on a Wednesday like a footnote: mousy brown hair, five foot six, the sort of face that made strangers apologize to her in queues. Her name sounded like something a nineteenth-century novelist would give a character who does not die but rather becomes charmingly inconvenient. She loved pomegranates — she loved them the way people love a single, perfectly placed motif in an indie film: as if a single fruit could index depth.</p>
+
+        <p class="line">Her father worked in the music industry, which explained the small, incorrect assumptions men carried around her the way people carry unpaid library fines: with furtive shame and performative irony. They nicknamed her (silently) and decided, most efficiently, that she must be a Manic Pixie Dream Girl — abbreviated in hearts, gestures, and lazy conversation to MPDG, which saved everyone a lot of thinking.</p>
+
+        <aside class="margin-note line">Tip: Never let a small prop (a fruit, a sombrero, a leather journal) do your existential analysis for you.</aside>
+
+        <p class="line">That evening she stepped into the Friendship Inn — a pub in Manchester whose sign promised the one thing many of the town's men had trouble delivering: sincerity that didn't require a display photo filter. The pub smelled of old pool chalk and that post-uni optimism that hangs around like a coat someone forgot to take home.</p>
+
+        <h2 class="line">Enter the Niche Warriors of Fallowfield</h2>
+
+        <div class="characters">
+          <div class="card line">
+            <strong>James ("Jamie")</strong>
+            <p>Wants to be an acclaimed DJ. Has a cigarette ritual and a vocabulary of insults learned from playlist bios. Calls women "females" in the tone of a man who thinks linguistic distance is sophistication.</p>
+          </div>
+
+          <div class="card line">
+            <strong>Ben</strong>
+            <p>Trust-fund aesthetic—owns opinions like seasonal knitwear. Reads feminist texts at brunch as a performance art piece. Drinks matcha and downs Guinness for the story.</p>
+          </div>
+
+          <div class="card line">
+            <strong>Alex</strong>
+            <p>Plays in a band you might not have heard of. Profiles under the banner of "alternative" while hunting for demographic advantage. Thinks nuance is an optional extra.</p>
+          </div>
+        </div>
+
+        <p class="line">They saw her and, because the human brain is excellent at making narratives that cost nothing, they each decided she existed to complete a role they'd practiced in mirrors: she would be the eccentric catalyst for their own self-concepts. None of them actually wanted the life of someone who loves pomegranates; they wanted a detail they could wire onto a personality and call it heartbreakingly authentic.</p>
+
+        <p class="line">They approached her in the measured, accidental way of people who have practiced spontaneity. Jamie started with a joke about obscure vinyl — a joke meant to be a bridge but which functioned more like a decorative rope over an empty ravine. Ben tried to impress her by summarising a chapter he might have skimmed. Alex smiled like a man who'd chosen a filter for his empathy.</p>
+
+        <p class="line">She answered three ways: with a polite correction about pomegranates (they're seeds, not a mood), with a question about their playlists, and with a look that suggested she knew there were people being reduced to roles on her behalf. She did not ask to be rescued. She did not say yes. She ate a piece of pomegranate and made space for the fruit to be fruit.</p>
+
+        <aside class="margin-note line">Observation: Fruit is not a personality trait. It is not a manifesto. It is messy and seedy and delicious. The end.</aside>
+
+        <p class="line">The trio, having met a being who was not interested in performing back, grew slightly uncomfortable. Jamie made a quip that landed like a coin on carpet; Ben drank his Guinness faster; Alex made a joke and then, noticing no laughter, called out an accent he thought would be funny. They were excellent at being online and only adequate in the room.</p>
+
+        <p class="line moral">Moral: If you treat people as props, they will eventually stop witnessing your performance and begin living in their own scene. It will be awkward for you.</p>
+
+        <footer class="line">(This is a small, fictional cautionary tale. If someone in real life behaves like these men, remember: consent and respect are not indie aesthetics.)</footer>
+      </section>
+    </article>
+  </main>
+
+  <!-- GSAP for soft micro-motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    // Ensure lines are visible if JS doesn't load
+    (function(){
+      var lines = document.querySelectorAll('.line');
+      // Fallback quick show in case GSAP isn't available
+      function showAll(){ lines.forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; }); }
+      if (typeof gsap === 'undefined') { showAll(); return; }
+
+      gsap.to(lines, {
+        duration: .8,
+        opacity: 1,
+        y: 0,
+        stagger: 0.08,
+        ease: 'power1.out',
+        onComplete: function(){}
+      });
+
+      var title = document.querySelector('h1');
+      if (title) {
+        gsap.to(title, { scale: 1.01, duration: 4, yoyo: true, repeat: -1, ease: 'sine.inOut' }); 
+      }
+    })();
+  </script>
+</body>
+</html>
